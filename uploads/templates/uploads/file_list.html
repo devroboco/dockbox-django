@@ -1,0 +1,44 @@
+{% extends 'base.html' %} {% block content %}
+<div class="card">
+  <h2>Arquivos enviados</h2>
+  {% if page_obj.object_list %}
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Nome original</th>
+        <th>Tamanho</th>
+        <th>Data</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for doc in page_obj.object_list %}
+      <tr>
+        <td>{{ doc.original_name }}</td>
+        <td>{{ doc.size_bytes }} bytes</td>
+        <td>{{ doc.uploaded_at|date:"d/m/Y H:i" }}</td>
+        <td>
+          <a class="btn" href="{% url 'uploads:download' doc.id %}">Baixar</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div style="margin-top: 1rem">
+    {% if page_obj.has_previous %}
+    <a class="btn" href="?page={{ page_obj.previous_page_number }}"
+      >← Anterior</a
+    >
+    {% endif %}
+    <span class="muted"
+      >Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span
+    >
+    {% if page_obj.has_next %}
+    <a class="btn" href="?page={{ page_obj.next_page_number }}">Próxima →</a>
+    {% endif %}
+  </div>
+  {% else %}
+  <p class="muted">Nenhum arquivo enviado ainda.</p>
+  {% endif %}
+</div>
+{% endblock %}

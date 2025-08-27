@@ -1,0 +1,21 @@
+# Docker files
+docker-compose.override.yml
+*.log
+
+# Django files
+*.sqlite3
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+staticfiles/
+media/
+
+# Secrets
+.env
+
+# Banco SQLite
+db.sqlite3
+
+# Ambiente virtual
+.venv/
